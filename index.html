@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inviktus Old School Gym</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Barlow:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+/* VOICE: gimnasio de barrio, crudo y con orgullo — corto, directo, en voseo.
+   IDEA: la entrada al ring. El visitante "camina" del túnel al cuadrilátero y elige su disciplina.
+   PICTURE: el logo de Inviktus armándose pieza por pieza, y luego las fotos de cada clase revelándose como un golpe.
+   COLOUR and TYPE: negro carbón, violeta Inviktus #7d55a8, blanco tiza. Big Shoulders Display (bloque, old school) + Barlow + Permanent Marker para el pincel.
+   LAYOUT: hero a pantalla completa → manifiesto que se pinta con el scroll → recorrido horizontal fijado → test interactivo → horario → reserva. */
+:root{color-scheme:dark;--bg:#0b0a0f;--bg2:#131119;--ink:#f3f1f6;--mute:#a9a3b5;--vi:#7d55a8;--vi2:#a77fd6;--line:#2a2535}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:1.02;margin:0;text-wrap:balance;text-transform:uppercase}
+h2{font-size:clamp(40px,7vw,88px)}
+.brush{font-family:"Permanent Marker",cursive;color:var(--vi2);text-transform:none}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:inherit}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--vi2);outline-offset:3px}
+
+/* barra de progreso: CSS scroll-driven animation nativa */
+.prog{position:fixed;inset:0 0 auto 0;height:4px;background:var(--vi2);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+@supports (animation-timeline:scroll()){.prog{animation:grow linear both;animation-timeline:scroll(root)}}
+@keyframes grow{to{transform:scaleX(1)}}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);transition:background .3s}
+nav.solid{background:rgba(11,10,15,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav img{height:30px;width:auto}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-weight:600;font-size:15px}
+nav ul a{text-decoration:none;color:var(--mute)}nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;background:var(--vi);color:#fff;border:0;border-radius:2px;font-weight:700;text-decoration:none;cursor:pointer;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);transition:background .2s}
+.btn:hover{background:var(--vi2)}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 2px var(--vi)}
+@media(max-width:760px){nav ul{display:none}}
+
+/* HERO */
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:110px max(5vw,16px) 60px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 42%,rgba(125,85,168,.35),transparent 70%),repeating-linear-gradient(90deg,transparent 0 119px,rgba(255,255,255,.03) 119px 120px)}
+.ropes{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--vi) 20%,var(--vi) 80%,transparent);opacity:.55}
+.logo-big{width:min(760px,88vw);position:relative}
+.hero p.tag{font-family:"Permanent Marker";font-size:clamp(22px,3vw,34px);color:var(--vi2);margin:18px 0 6px}
+.hero p.sub{color:var(--mute);max-width:520px;margin:0 auto 26px}
+.hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.scrollhint{position:absolute;bottom:22px;left:50%;translate:-50% 0;font-size:13px;color:var(--mute);letter-spacing:.04em}
+.scrollhint i{display:block;width:2px;height:34px;margin:8px auto 0;background:linear-gradient(var(--vi2),transparent)}
+
+/* MANIFIESTO */
+.mani p{font-family:"Big Shoulders Display";font-weight:900;text-transform:uppercase;font-size:clamp(34px,6.2vw,82px);line-height:1.02;margin:0;max-width:1100px}
+.mani .w{color:#2c2737;transition:none}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:64px;background:var(--line)}
+.stats div{background:var(--bg);padding:26px 22px}
+.stats b{display:block;font:900 clamp(44px,6vw,72px)/1 "Big Shoulders Display";color:var(--vi2)}
+.stats span{color:var(--mute);font-size:15px}
+@media(max-width:600px){.stats{grid-template-columns:1fr}}
+
+/* RECORRIDO HORIZONTAL */
+.hz{position:relative;overflow:hidden;background:var(--bg2)}
+.hz-head{position:absolute;top:96px;left:max(5vw,16px);z-index:3;font-size:15px;color:var(--mute);font-weight:600}
+.hz-head b{color:var(--ink)}
+.track{display:flex;height:100svh;width:max-content}
+.panel{width:100vw;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(24px,4vw,64px);padding:130px max(5vw,16px) 60px;position:relative}
+.panel .num{position:absolute;right:max(5vw,16px);bottom:28px;font:900 clamp(120px,20vw,260px)/.8 "Big Shoulders Display";color:rgba(255,255,255,.04);pointer-events:none}
+.panel h3{font-size:clamp(56px,9vw,128px);color:var(--vi2)}
+.panel .lema{font:700 clamp(20px,2.2vw,26px)/1.2 Barlow;margin:12px 0 4px;text-transform:uppercase}
+.panel .brush{font-size:clamp(22px,2.6vw,32px);margin:0 0 20px}
+.panel ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px}
+.panel li{display:flex;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px}
+.panel li b{min-width:9.5em;font-size:15px;text-transform:uppercase;letter-spacing:.02em}
+.panel li span{color:var(--mute);font-size:15px}
+.ph{position:relative;height:min(68svh,620px);overflow:hidden;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)}
+.ph img{width:100%;height:100%;object-fit:cover;scale:1.15}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,10,15,.55),transparent 45%)}
+.hz-dots{position:absolute;bottom:28px;left:max(5vw,16px);display:flex;gap:8px;z-index:3}
+.hz-dots i{width:34px;height:4px;background:var(--line)}
+.hz-dots i.on{background:var(--vi2)}
+@media(max-width:760px){
+ .track{display:block;height:auto;width:auto}
+ .panel{width:auto;height:auto;grid-template-columns:1fr;padding:64px max(5vw,16px)}
+ .ph{height:62vw;order:-1}
+ .hz-head,.hz-dots{display:none}
+ .panel li b{min-width:8em}
+}
+
+/* TEST */
+.quiz{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:start}
+.quiz .intro p{color:var(--mute);max-width:420px}
+.card{background:var(--bg2);border:1px solid var(--line);padding:clamp(22px,3vw,40px);min-height:420px;position:relative}
+.qstep{font-size:14px;color:var(--mute);font-weight:600;display:flex;justify-content:space-between}
+.bar{height:4px;background:var(--line);margin:10px 0 26px}.bar i{display:block;height:100%;width:0;background:var(--vi2);transition:width .4s}
+.card h4{font:900 clamp(28px,3.4vw,42px)/1.05 "Big Shoulders Display";text-transform:uppercase;margin:0 0 20px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;min-height:56px;padding:12px 18px;background:transparent;color:var(--ink);border:1px solid var(--line);text-align:left;cursor:pointer;font-weight:600;transition:border-color .2s,background .2s}
+.opt:hover{border-color:var(--vi2);background:rgba(125,85,168,.12)}
+.opt small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.opt .k{flex:none;width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);font-size:13px;color:var(--mute)}
+.result{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:center}
+.result img{width:150px;height:190px;object-fit:cover;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+.result .match{font-size:14px;color:var(--vi2);font-weight:700}
+.result h4{font-size:clamp(44px,5vw,64px);margin:4px 0 8px}
+.result p{margin:0 0 18px;color:var(--mute)}
+.result .row{display:flex;gap:10px;flex-wrap:wrap}
+.back{background:none;border:0;color:var(--mute);cursor:pointer;padding:0;margin-top:18px;font-size:14px;text-decoration:underline;min-height:44px}
+@media(max-width:760px){.quiz{grid-template-columns:1fr}.result{grid-template-columns:1fr}.result img{width:100%;height:220px}}
+
+/* HORARIO */
+.sched{background:var(--bg2)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0}
+.chip{min-height:44px;padding:0 18px;border:1px solid var(--line);background:transparent;color:var(--mute);font-weight:600;cursor:pointer;border-radius:22px}
+.chip[aria-pressed=true]{background:var(--vi);border-color:var(--vi);color:#fff}
+.week{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
+.day{background:var(--bg);padding:14px 12px;min-height:200px}
+.day h5{margin:0 0 12px;font:700 15px Barlow;text-transform:uppercase;color:var(--mute)}
+.slot{border-left:3px solid var(--vi2);background:rgba(125,85,168,.14);padding:8px 10px;margin-bottom:8px;font-size:14px}
+.slot b{display:block;white-space:nowrap;font-size:13px;color:var(--vi2)}
+.slot.off{display:none}
+.day .empty{color:#4d4659;font-size:14px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+@media(max-width:860px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}.day{min-height:0}}
+
+/* RESERVA */
+.book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.book h2 .brush{display:block;font-size:.5em;margin-top:8px}
+form{display:grid;gap:14px}
+label{font-size:14px;font-weight:600;color:var(--mute)}
+input,select{width:100%;min-height:50px;margin-top:6px;padding:0 14px;background:var(--bg2);border:1px solid var(--line);color:var(--ink);font-size:16px;border-radius:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ok{display:none;padding:22px;border:1px solid var(--vi);background:rgba(125,85,168,.12)}
+.ok.show{display:block}
+@media(max-width:760px){.book,.two{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:40px max(5vw,16px);display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px}
+footer img{height:36px;width:auto}
+
+.reveal{opacity:1}
+@media(prefers-reduced-motion:reduce){.prog{animation:none}}
+</style>
+</head>
+<body>
+<div class="prog" aria-hidden="true"></div>
+
+<nav id="nav">
+  <a href="#top" aria-label="Inicio"><img src="logo.png" alt="Inviktus Old School Gym"></a>
+  <ul>
+    <li><a href="#disciplinas">Disciplinas</a></li>
+    <li><a href="#test">Tu camino</a></li>
+    <li><a href="#horario">Horario</a></li>
+  </ul>
+  <a class="btn" href="#reserva">Clase de prueba</a>
+</nav>
+
+<header class="hero" id="top">
+  <span class="ropes" style="top:30%"></span><span class="ropes" style="top:72%"></span>
+  <div>
+    <img class="logo-big" src="logo.png" alt="Inviktus Old School Gym">
+    <p class="tag">Built on strength. Driven by passion.</p>
+    <p class="sub">Zumba, kickboxing y hapkido en un gimnasio de los de antes: sin espejos de influencer, con sudor de verdad. Todos los niveles.</p>
+    <div class="cta"><a class="btn" href="#test">Encontrá tu disciplina</a><a class="btn ghost" href="#disciplinas">Ver clases</a></div>
+  </div>
+  <div class="scrollhint">Bajá para entrar al ring<i></i></div>
+</header>
+
+<section class="band mani">
+  <div class="wrap">
+    <p id="maniText">Acá no venís a verte bien. Venís a ponerte fuerte, a aprender a defenderte y a salir más liviano de lo que entraste. Old school. Sin atajos.</p>
+    <div class="stats">
+      <div><b data-count="3">0</b><span>disciplinas bajo el mismo techo</span></div>
+      <div><b data-count="60">0</b><span>minutos por clase, sin relleno</span></div>
+      <div><b data-count="3">0</b><span>días por semana: lunes, miércoles y viernes</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="hz" id="disciplinas">
+  <div class="hz-head">El recorrido · <b id="hzLabel">Zumba</b></div>
+  <div class="track" id="track"></div>
+  <div class="hz-dots" id="dots"><i class="on"></i><i></i><i></i></div>
+</section>
+
+<section class="band" id="test">
+  <div class="wrap quiz">
+    <div class="intro">
+      <h2>¿Cuál es <span class="brush">tu pelea?</span></h2>
+      <p>Tres preguntas y te decimos con qué clase arrancar. Sin compromiso: la primera clase de prueba va por la casa.</p>
+    </div>
+    <div class="card" id="quiz" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band sched" id="horario">
+  <div class="wrap">
+    <h2>Horario <span class="brush">semanal</span></h2>
+    <div class="filters" id="filters"></div>
+    <div class="week" id="week"></div>
+    <p class="note">Horario tomado de los flyers del gimnasio: las tres clases figuran lunes, miércoles y viernes de 18:30 a 19:30. Ajustar con el horario real antes de publicar.</p>
+  </div>
+</section>
+
+<section class="band" id="reserva">
+  <div class="wrap book">
+    <h2>Tu primera clase <span class="brush">va por la casa.</span></h2>
+    <div>
+      <form id="form" novalidate>
+        <label>Nombre<input id="fName" required autocomplete="name"></label>
+        <div class="two">
+          <label>WhatsApp<input id="fTel" type="tel" required autocomplete="tel" placeholder="09X XXX XXX"></label>
+          <label>Disciplina<select id="fDisc"></select></label>
+        </div>
+        <label>Día<select id="fDay"><option>Lunes</option><option>Miércoles</option><option>Viernes</option></select></label>
+        <button class="btn" type="submit">Reservar mi lugar</button>
+      </form>
+      <div class="ok" id="ok" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="logo.png" alt="Inviktus Old School Gym">
+  <span>@inviktusoldschoolgym · Facebook · Instagram · WhatsApp</span>
+  <span>Demo de sitio — contenido de ejemplo</span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+{
+const D=[
+ {id:'zumba',name:'Zumba',img:'zumba.jpg',lema:'Dance. Sweat. Smile.',brush:'Feel the beat. Love the burn!',
+  pts:[['Divertida','Bailá y sacate el estrés'],['Quema calorías','Trabajo de cuerpo completo'],['Todos los niveles','Nadie queda afuera'],['Mejora el ánimo','Salís feliz y con energía']],
+  why:'Querés moverte, sudar y pasarla bien sin sentir que estás entrenando.'},
+ {id:'kick',name:'Kickboxing',img:'kick.jpg',lema:'Power. Speed. Discipline.',brush:'Unleash your best.',
+  pts:[['Fuerza','Potencia de cuerpo completo'],['Estado físico','Cardio y resistencia'],['Técnica','Golpes · defensa · juego de pies'],['Confianza','Disciplina dentro y fuera del tatami']],
+  why:'Buscás intensidad, descargar en serio y ver cómo cambia tu físico.'},
+ {id:'hapkido',name:'Hapkido',img:'hapkido.jpg',lema:'Real skills. Real confidence.',brush:'Self defense for life.',
+  pts:[['Defensa personal','Técnicas para situaciones reales'],['Proyecciones','Controlá a tu oponente'],['Llaves y control','Escapar · controlar · proteger'],['Disciplina y respeto','Principiantes a avanzados']],
+  why:'Querés aprender a defenderte y ganar control sobre tu cuerpo y tu cabeza.'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+
+/* paneles */
+$('#track').innerHTML=D.map((d,i)=>`<article class="panel" data-i="${i}">
+ <div class="txt"><h3>${d.name}</h3><p class="lema">${d.lema}</p><p class="brush">${d.brush}</p>
+ <ul>${d.pts.map(p=>`<li><b>${p[0]}</b><span>${p[1]}</span></li>`).join('')}</ul>
+ <a class="btn" href="#reserva" data-pick="${d.id}">Probar ${d.name}</a></div>
+ <div class="ph"><img src="${d.img}" alt="Clase de ${d.name} en Inviktus"></div>
+ <span class="num" aria-hidden="true">0${i+1}</span></article>`).join('');
+
+/* manifiesto: palabra por palabra */
+const mt=$('#maniText');
+mt.innerHTML=mt.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+
+/* horario */
+const days=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const on=[0,2,4];
+$('#filters').innerHTML=['Todas',...D.map(d=>d.name)].map((n,i)=>`<button class="chip" data-f="${i?D[i-1].id:'all'}" aria-pressed="${i===0}">${n}</button>`).join('');
+$('#week').innerHTML=days.map((d,i)=>`<div class="day"><h5>${d}</h5>${on.includes(i)?D.map(c=>`<div class="slot" data-c="${c.id}"><b>18:30–19:30</b>${c.name}</div>`).join(''):'<span class="empty">Descanso</span>'}</div>`).join('');
+$('#filters').addEventListener('click',e=>{
+ const b=e.target.closest('.chip');if(!b)return;
+ document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));
+ document.querySelectorAll('.slot').forEach(s=>s.classList.toggle('off',b.dataset.f!=='all'&&s.dataset.c!==b.dataset.f));
+ if(window.gsap)gsap.from('.slot:not(.off)',{y:12,opacity:0,stagger:.04,duration:.35});
+});
+
+/* formulario */
+$('#fDisc').innerHTML=D.map(d=>`<option value="${d.id}">${d.name}</option>`).join('');
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pick]');if(a)$('#fDisc').value=a.dataset.pick});
+$('#form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const n=$('#fName').value.trim(),t=$('#fTel').value.trim();
+ if(!n||!t){($('#fName').value.trim()?$('#fTel'):$('#fName')).focus();return}
+ const d=D.find(x=>x.id===$('#fDisc').value);
+ $('#ok').innerHTML=`<h3 style="font-size:34px">¡Listo, ${esc(n.split(' ')[0])}!</h3><p>Te esperamos el <b>${esc($('#fDay').value)}</b> a las 18:30 en <b>${d.name}</b>. Vení con ropa cómoda y agua.</p><p class="note">Demo: la reserva no se envía a ningún lado.</p>`;
+ $('#form').style.display='none';$('#ok').classList.add('show');
+ if(window.gsap)gsap.from('#ok',{y:20,opacity:0,duration:.5});
+});
+
+/* test */
+const Q=[
+ {q:'¿Qué venís a buscar?',o:[['Divertirme y moverme','Que el entrenamiento no se sienta como tal','zumba'],['Ponerme fuerte y en forma','Sudar, golpear, cambiar el físico','kick'],['Saber defenderme','Técnica que sirva en la calle','hapkido']]},
+ {q:'¿Qué intensidad te va?',o:[['Alta pero con música','Ritmo constante, cero pausas','zumba'],['Al máximo','Rounds, guantes y paos','kick'],['Media, con mucha técnica','Precisión antes que fuerza','hapkido']]},
+ {q:'¿Cómo te imaginás saliendo de clase?',o:[['Feliz y liviano','Con el estrés afuera','zumba'],['Destruido y orgulloso','Sabiendo que diste todo','kick'],['Más seguro de vos','Con control de cuerpo y mente','hapkido']]}
+];
+let step=0,score={};
+const card=$('#quiz');
+function anim(){if(window.gsap&&!rm)gsap.from(card.children,{y:18,opacity:0,stagger:.06,duration:.4,ease:'power2.out'})}
+function renderQ(){
+ const q=Q[step];
+ card.innerHTML=`<div class="qstep"><span>Pregunta ${step+1} de ${Q.length}</span><span>${Math.round(step/Q.length*100)}%</span></div><div class="bar"><i style="width:${step/Q.length*100}%"></i></div>
+ <h4>${q.q}</h4><div class="opts">${q.o.map((o,i)=>`<button class="opt" data-v="${o[2]}"><span class="k">${'ABC'[i]}</span><span>${o[0]}<small>${o[1]}</small></span></button>`).join('')}</div>
+ ${step?'<button class="back" id="qBack">← Volver</button>':''}`;
+ anim();
+}
+let hist=[];
+card.addEventListener('click',e=>{
+ const o=e.target.closest('.opt');
+ if(o){score[o.dataset.v]=(score[o.dataset.v]||0)+1;hist.push(o.dataset.v);step++;step<Q.length?renderQ():renderR();return}
+ if(e.target.id==='qBack'){const v=hist.pop();score[v]--;step--;renderQ()}
+ if(e.target.id==='qAgain'){step=0;score={};hist=[];renderQ()}
+});
+function renderR(){
+ const best=D.slice().sort((a,b)=>(score[b.id]||0)-(score[a.id]||0))[0];
+ const pct=Math.round((score[best.id]||0)/Q.length*100);
+ card.innerHTML=`<div class="qstep"><span>Resultado</span><span>100%</span></div><div class="bar"><i style="width:100%"></i></div>
+ <div class="result"><img src="${best.img}" alt=""><div><span class="match">${pct}% compatible</span><h4>${best.name}</h4><p>${best.why}</p>
+ <div class="row"><a class="btn" href="#reserva" data-pick="${best.id}">Reservar clase de prueba</a></div></div></div>
+ <button class="back" id="qAgain">Hacer el test de nuevo</button>`;
+ anim();
+}
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+renderQ();
+
+/* nav sólido */
+const nav=$('#nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+
+/* ===== GSAP ===== */
+if(window.gsap&&window.ScrollTrigger&&!rm){
+ gsap.registerPlugin(ScrollTrigger);
+
+ /* intro del hero */
+ const tl=gsap.timeline({defaults:{ease:'power4.out'}});
+ tl.from('.logo-big',{clipPath:'inset(0 50% 0 50%)',scale:1.25,filter:'blur(8px)',duration:1.3})
+   .from('.ropes',{scaleX:0,duration:1,stagger:.15},'-=1')
+   .from('.hero .tag,.hero .sub,.hero .cta',{y:24,opacity:0,stagger:.12,duration:.7},'-=.5')
+   .from('.scrollhint',{opacity:0,duration:.6});
+
+ /* hero se aleja al scrollear */
+ gsap.to('.hero > div',{yPercent:-25,scale:.92,opacity:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+
+ /* manifiesto: cada palabra se pinta */
+ gsap.to('.mani .w',{color:'#f3f1f6',stagger:.05,ease:'none',scrollTrigger:{trigger:'#maniText',start:'top 80%',end:'bottom 45%',scrub:true}});
+ document.querySelectorAll('[data-count]').forEach(el=>{
+  const o={v:0};
+  gsap.to(o,{v:+el.dataset.count,duration:1.4,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(o.v),scrollTrigger:{trigger:el,start:'top 85%',once:true}});
+ });
+ gsap.from('.stats div',{y:40,opacity:0,stagger:.12,duration:.7,scrollTrigger:{trigger:'.stats',start:'top 85%'}});
+
+ /* recorrido horizontal fijado (solo escritorio) */
+ const mm=gsap.matchMedia();
+ mm.add('(min-width:761px)',()=>{
+  const track=$('#track'),panels=gsap.utils.toArray('.panel'),dots=document.querySelectorAll('.hz-dots i');
+  const dist=()=>track.scrollWidth-innerWidth;
+  const hz=gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.hz',pin:true,scrub:1,end:()=>'+='+dist(),invalidateOnRefresh:true,
+   snap:{snapTo:1/(panels.length-1),duration:.5,ease:'power2.inOut'},
+   onUpdate:s=>{const i=Math.round(s.progress*(panels.length-1));dots.forEach((d,j)=>d.classList.toggle('on',j===i));$('#hzLabel').textContent=D[i].name}}});
+  panels.forEach(p=>{
+   const st={trigger:p,containerAnimation:hz,start:'left 75%',end:'left 15%',scrub:true};
+   gsap.fromTo(p.querySelector('.ph'),{clipPath:'polygon(50% 0,50% 0,50% 100%,50% 100%)'},{clipPath:'polygon(6% 0,100% 0,94% 100%,0 100%)',ease:'none',scrollTrigger:st});
+   gsap.fromTo(p.querySelector('.ph img'),{scale:1.4},{scale:1.1,ease:'none',scrollTrigger:{...st,end:'right 0%'}});
+   gsap.from(p.querySelectorAll('h3,.lema,.brush,li,.btn'),{x:80,opacity:0,stagger:.05,ease:'none',scrollTrigger:{...st,start:'left 90%',end:'left 35%'}});
+  });
+ });
+ mm.add('(max-width:760px)',()=>{
+  gsap.utils.toArray('.panel').forEach(p=>{
+   gsap.from(p.querySelector('.ph'),{clipPath:'polygon(50% 0,50% 0,50% 100%,50% 100%)',duration:1,ease:'power3.out',scrollTrigger:{trigger:p,start:'top 75%'}});
+   gsap.from(p.querySelectorAll('h3,.lema,.brush,li,.btn'),{y:30,opacity:0,stagger:.06,duration:.6,scrollTrigger:{trigger:p,start:'top 60%'}});
+  });
+ });
+
+ /* secciones restantes */
+ gsap.utils.toArray('#test h2,#test .intro p,#horario h2,.week .day,#reserva h2,#form').forEach(el=>{
+  gsap.from(el,{y:50,opacity:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});
+ });
+ gsap.from('.card',{rotate:-2,y:60,opacity:0,duration:.9,ease:'back.out(1.4)',scrollTrigger:{trigger:'.card',start:'top 85%'}});
+} else {
+ document.querySelectorAll('.mani .w').forEach(w=>w.style.color='#f3f1f6');
+ document.querySelectorAll('[data-count]').forEach(el=>el.textContent=el.dataset.count);
+}
+}
+</script>
+</body>
+</html>
