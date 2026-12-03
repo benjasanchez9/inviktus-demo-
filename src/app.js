@@ -256,6 +256,7 @@ let stageTl = null;
 mm.add('(min-width:900px) and (min-height:600px)', () => {
   stage.classList.add('on');
   const figs = arts.map(a => $('.dc-fig', a)), imgs = figs.map(f => $('img', f)), txts = arts.map(a => $('.dc-txt', a)), btns = $$('#stIndex button'), bar = $('#stBar');
+  ScrollTrigger.create({ trigger: '#disciplinas', start: 'top 200%', once: true, onEnter: () => imgs.forEach(im => { im.loading = 'eager'; }) });
   arts.forEach((a, i) => { a.style.zIndex = i + 1; gsap.set(figs[i], { '--c': i ? 0 : 1 }); gsap.set(txts[i], { autoAlpha: i ? 0 : 1 }); });
   const n = arts.length;
   const tl = gsap.timeline({ scrollTrigger: { trigger: stage, pin: true, start: 'top top', end: () => '+=' + innerHeight * .8 * (n - 1), scrub: .6, invalidateOnRefresh: true,
